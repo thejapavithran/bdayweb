@@ -6,7 +6,9 @@
     }
 
     * { box-sizing: border-box; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
     body { margin: 0; min-height: 100vh; }
+    #root { width: 100%; max-width: 100%; min-width: 0; }
     html, body { scrollbar-width: none; }
     html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     button { font: inherit; cursor: pointer; }
@@ -276,4 +278,47 @@
       h1 { font-size: clamp(30px,5vw,43px); }
       .description { margin: 13px 0 18px; font-size: 14px; }
       .primary { min-height: 48px; }
+    }
+
+    /* Keep the birthday unlock screen within a phone's visible viewport. */
+    @media (max-width: 430px) {
+      .page {
+        min-height: 100svh;
+        padding: calc(56px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));
+        align-content: center;
+      }
+      .bunting { height: 52px; }
+      .bunting::before { top: 14px; }
+      .flag { width: clamp(21px,6vw,26px); height: 34px; margin-top: 16px; }
+      .flag:nth-child(2n) { height: 30px; }
+      .shell { width: 100%; max-width: 460px; min-height: 0; }
+      .art { height: clamp(160px,25svh,195px); min-height: 0; flex: none; }
+      .art-heading { position: absolute; top: 10px; left: 50%; margin: 0; font-size: clamp(24px,7vw,30px); white-space: nowrap; transform: translateX(-50%) rotate(-4deg); }
+      .cake { position: absolute; top: 54%; left: 50%; width: 300px; height: 245px; margin: 0; transform: translate(-50%,-50%) scale(.48); transform-origin: center; }
+      .art-note { position: absolute; right: 8px; bottom: 7px; left: 8px; margin: 0; font-size: 9px; letter-spacing: .1em; }
+      .art-sparkle.one { top: 47%; left: 9%; }
+      .art-sparkle.two { top: 48%; right: 9%; }
+      .art-sparkle.three { right: 13%; bottom: 17%; font-size: 24px; }
+      .content { flex: none; padding: 16px 17px 14px; }
+      .stamp { gap: 6px; padding: 6px 10px; font-size: 9px; letter-spacing: .1em; }
+      h1 { max-width: 100%; margin-top: 8px; font-size: clamp(26px,7.2vw,32px); line-height: 1.04; }
+      .description { max-width: 340px; margin: 8px 0 11px; font-size: 12px; line-height: 1.4; }
+      .primary { min-height: 46px; padding-inline: 15px; border-radius: 14px; font-size: 14px; }
+      .primary-arrow { font-size: 20px; }
+      .small-note { margin-top: 7px; font-size: 10px; }
+      .balloon { opacity: .45; scale: .7; }
+      .balloon-three, .confetti { display: none; }
+    }
+    @media (max-width: 430px) and (max-height: 700px) {
+      .page { padding-top: calc(45px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+      .bunting { height: 43px; }
+      .flag { height: 29px; margin-top: 15px; }
+      .flag:nth-child(2n) { height: 26px; }
+      .art { height: clamp(145px,24svh,170px); }
+      .art-heading { top: 7px; font-size: clamp(22px,6.5vw,27px); }
+      .cake { top: 55%; transform: translate(-50%,-50%) scale(.42); }
+      .content { padding: 12px 15px 11px; }
+      .description { margin-block: 6px 8px; font-size: 11px; line-height: 1.35; }
+      .primary { min-height: 42px; }
+      .small-note { margin-top: 5px; }
     }

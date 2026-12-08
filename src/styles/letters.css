@@ -8,13 +8,15 @@
       scrollbar-width: auto;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; overflow-x: hidden; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    body { margin: 0; min-height: 100vh; }
+    #root { width: 100%; max-width: 100%; min-width: 0; }
     a { color: inherit; }
     ::selection { background: #f6c7da; color: #4f3d54; }
     ::-webkit-scrollbar { width: 12px; }
     ::-webkit-scrollbar-track { background: #fff1f7; }
     ::-webkit-scrollbar-thumb { border: 3px solid #fff1f7; border-radius: 20px; background: #dca5bd; }
-    .container { width: min(100% - 48px, 1120px); margin-inline: auto; }
+    .container { width: min(100% - 48px, 1120px); min-width: 0; margin-inline: auto; }
     :focus-visible { outline: 3px solid #a5699b; outline-offset: 4px; }
     .motion-ready [data-reveal] { opacity: 0; translate: 0 24px; transition: opacity .8s ease, translate .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
     .motion-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
@@ -25,7 +27,7 @@
 
     .topbar {
       position: sticky; z-index: 20; top: 0; display: flex; min-height: 72px; align-items: center;
-      justify-content: space-between; gap: 20px; padding: 0 max(24px, calc((100vw - 1120px) / 2));
+      justify-content: space-between; gap: 20px; width: 100%; min-width: 0; padding: 0 max(24px, calc((100vw - 1120px) / 2));
       border-bottom: 1px solid rgba(209,164,192,.28); background: rgba(255,250,252,.86);
       backdrop-filter: blur(18px);
     }
