@@ -27,15 +27,18 @@ export default function SurprisePage() {
 
   return <>{/* Page-specific styles are kept with their page component. */}<style>{pageStyles}</style>
 <a className="skip-link" href="#main">Skip to the birthday letter</a>
-  <header className="topbar">
-    <a className="brand" href="#top">Happy birthday love</a>
-  </header>
   <main id="main">
     <section className="hero" id="top" aria-label="Happy birthday love">
       <div className="hero-backdrop" aria-hidden="true">
         <video ref={heroVideoRef} muted loop playsInline preload="metadata">
           <source src="/videos/gemini_generated_video_5afc9f49.mp4" type="video/mp4" />
         </video>
+      </div>
+      <div className="hero-title-wrap">
+        <p className="hero-kicker">A little birthday magic</p>
+        <h1 className="hero-birthday-title"><span>Happy birthday</span><em>my love</em></h1>
+        <p className="hero-subtitle">My favorite place is wherever you are.</p>
+        <a className="hero-cta" href="#photocards">Explore our memories <span aria-hidden="true">&#8595;</span></a>
       </div>
 
       <div className="ribbon" aria-hidden="true"><p>you are so loved <span>✦</span> today and every day <span>✦</span> you are so loved</p></div>

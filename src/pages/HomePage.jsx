@@ -7,6 +7,75 @@ const pageScripts = ["const FIXED_PIN = \"1822\";\n    const dialog = document.g
 export default function HomePage() {
   useEffect(() => runPageScripts(pageScripts), []);
 
+  useEffect(() => {
+    const page = document.querySelector(".page");
+    if (!page) return;
+
+    let scrollCount = 0;
+    let wheelGestureActive = false;
+    let wheelGestureTimer;
+    let touchStartY = null;
+    let celebrationStarted = false;
+
+    const celebrate = () => {
+      if (celebrationStarted) return;
+      celebrationStarted = true;
+      page.classList.add("candles-blown");
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const colors = ["#e94d70", "#55a8f0", "#ffd45b", "#70c580", "#b74fa0"];
+      const pieces = document.createDocumentFragment();
+      for (let index = 0; index < 72; index += 1) {
+        const piece = document.createElement("span");
+        piece.className = "wish-confetti";
+        piece.style.setProperty("--x", `${Math.random() * 100}vw`);
+        piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 30}vw`);
+        piece.style.setProperty("--spin", `${(Math.random() - 0.5) * 1080}deg`);
+        piece.style.setProperty("--fall-duration", `${2.5 + Math.random() * 1.2}s`);
+        piece.style.setProperty("--fall-delay", `${Math.random() * 0.7}s`);
+        piece.style.setProperty("--confetti-color", colors[index % colors.length]);
+        pieces.append(piece);
+      }
+      document.body.append(pieces);
+      window.setTimeout(() => document.querySelectorAll(".wish-confetti").forEach(piece => piece.remove()), 5000);
+    };
+
+    const countScroll = () => {
+      if (celebrationStarted) return;
+      scrollCount += 1;
+      if (scrollCount >= 2) celebrate();
+    };
+
+    const onWheel = event => {
+      if (event.deltaY < 14) return;
+      if (wheelGestureActive) {
+        window.clearTimeout(wheelGestureTimer);
+      } else {
+        wheelGestureActive = true;
+        countScroll();
+      }
+      wheelGestureTimer = window.setTimeout(() => { wheelGestureActive = false; }, 550);
+    };
+
+    const onTouchStart = event => { touchStartY = event.changedTouches[0]?.clientY ?? null; };
+    const onTouchEnd = event => {
+      const endY = event.changedTouches[0]?.clientY;
+      if (touchStartY !== null && endY !== undefined && touchStartY - endY > 35) countScroll();
+      touchStartY = null;
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      window.clearTimeout(wheelGestureTimer);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+    };
+  }, []);
+
   return <>{/* Page-specific styles are kept with their page component. */}<style>{pageStyles}</style>
 <main className="page">
     <div className="bunting" aria-hidden="true">
@@ -26,7 +95,7 @@ export default function HomePage() {
           <div className="plate"></div><div className="cake-bottom"></div><div className="cake-top"></div><div className="icing"></div>
           <span className="candle one"></span><span className="candle two"></span><span className="candle three"></span>
         </div>
-        <p className="art-note">Make a wish &#10022;</p>
+        <p className="art-note">Scroll twice to make a wish</p>
       </div>
       <div className="content">
       <span className="stamp">Made with love</span>
