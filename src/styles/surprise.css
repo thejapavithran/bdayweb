@@ -13,7 +13,7 @@
       scrollbar-width: auto;
     }
     * { box-sizing: border-box; }
-    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    html, body { width: 100%; max-width: 100%; overflow-x: clip; }
     body { margin: 0; }
     #root { width: 100%; max-width: 100%; min-width: 0; }
     [hidden] { display: none !important; }
@@ -773,3 +773,127 @@
       .game-board { gap: 5px; }
       .match-card { aspect-ratio: 1.2 / .72; }
     }
+
+/* Script display font (Great Vibes) */
+h1, .hero-copy h1, .hero-birthday-title, .brand, .section-title, .ending h2, .wish-reveal h3,
+.story-card h3, .future-card-title, .story-note, .photo-caption, .photocard-note,
+.quote-card figcaption, .memory-card figcaption {
+  font-family: "Great Vibes", "Segoe Script", cursive;
+  font-style: normal; font-weight: 400; letter-spacing: 0;
+}
+.section-title em, .ending h2 em, .wish-reveal h3 em { font-style: normal; }
+.memory-card figcaption span { font-family: "Trebuchet MS", sans-serif; letter-spacing: .18em; }
+
+/* ==================================================================
+ * Chibi stickers (src/components/Sticker.jsx)
+ * --w = size, --tilt = resting angle. Each spot is anchored to a
+ * nearby element so stickers move with the layout.
+ * ================================================================== */
+.photo-wall-heading, .words-header, .play-intro, .future-heading, .memory-grid, .play-layout, .story > .container { position: relative; }
+
+.sticker {
+  --w: 110px;
+  --tilt: 0deg;
+  position: absolute;
+  z-index: 3;
+  width: var(--w);
+  line-height: 0;
+  filter: drop-shadow(0 10px 14px rgba(120, 78, 118, .2));
+  transform: rotate(var(--tilt));
+  animation: sticker-bob 4.6s ease-in-out var(--bob-delay, 0s) infinite;
+}
+.sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  transition: transform .45s cubic-bezier(.3, 1.7, .5, 1);
+}
+.sticker.is-flipped img { transform: scaleX(-1); }
+.sticker:hover img { transform: scale(1.1) rotate(-5deg); }
+.sticker.is-flipped:hover img { transform: scaleX(-1) scale(1.1) rotate(-5deg); }
+
+/* Pop in (works with the page's existing [data-reveal] observer). */
+.motion-ready .sticker[data-reveal] { scale: .4; transition: opacity .5s ease, translate .7s ease, scale .75s cubic-bezier(.34, 1.9, .5, 1); transition-delay: var(--reveal-delay, 0ms); }
+.motion-ready .sticker[data-reveal].is-visible { scale: 1; }
+.motion-ready .sticker[data-reveal] img,
+.motion-ready .sticker[data-reveal].is-visible img { clip-path: none; scale: 1; }
+
+@keyframes sticker-bob {
+  0%, 100% { transform: rotate(var(--tilt)) translateY(0); }
+  50% { transform: rotate(calc(var(--tilt) + 3deg)) translateY(-7px); }
+}
+
+/* Moments on a string: right after the title, amazed by the photos */
+.photocards .photo-wall-heading { z-index: 4; }
+.sticker--photos { --w: 84px; --tilt: 9deg; top: -16px; left: 34%; }
+
+/* Life feels sweeter: peeking over the two cards, glancing at each other */
+/* standing fully visible on top of the two photo cards, glancing at each other */
+.memory-grid > .sticker { z-index: 3; top: auto; bottom: calc(100% - 12px); }
+.moments .moments-header { margin-bottom: 120px; align-items: start; }
+.sticker--moments-girl { --w: 112px; --tilt: -6deg; grid-area: 1 / 1 / 2 / 2; right: 18px; }
+.sticker--moments-boy { --w: 104px; --tilt: 6deg; grid-area: 1 / 2 / 2 / 3; left: 18px; }
+
+/* Little days: beside "still only the beginning" */
+.sticker--story { --w: 104px; --tilt: -10deg; bottom: -38px; left: calc(50% - 300px); }
+
+/* If I could put love into words: thinking vs dreaming */
+.sticker--words-boy { --w: 124px; --tilt: -8deg; top: -18px; left: 1%; }
+.sticker--words-girl { --w: 118px; --tilt: 8deg; top: 4px; right: 1%; }
+
+/* Let's play: a grumpy face-off stuck on the board corners */
+.sticker--play-girl, .sticker--play-boy { pointer-events: none; }
+.sticker--play-girl { --w: 96px; --tilt: -13deg; z-index: 4; grid-area: 1 / 2 / 2 / 3; align-self: start; top: -46px; left: -40px; }
+.sticker--play-boy { --w: 96px; --tilt: 13deg; z-index: 4; grid-area: 1 / 2 / 2 / 3; align-self: start; top: -46px; right: -40px; }
+
+/* Here's to all the joy: delighted, tucked by the polaroids */
+.sticker--wish { --w: 118px; --tilt: -10deg; bottom: -22px; left: -34px; }
+
+/* So much more to look forward to: bashful about the plans */
+.sticker--future { --w: 118px; --tilt: -8deg; top: -8px; left: -150px; }
+
+/* Make a wish: kiss + blush framing the heading */
+.sticker--ending-girl { --w: 140px; --tilt: -9deg; top: 30px; left: 6%; }
+.sticker--ending-boy { --w: 136px; --tilt: 9deg; top: 46px; right: 6%; }
+
+@media (max-width: 1100px) {
+  .sticker--future { left: -110px; --w: 96px; }
+  .sticker--words-boy, .sticker--words-girl { --w: 96px; }
+}
+
+@media (max-width: 900px) {
+  .sticker--photos { --w: 62px; bottom: auto; top: -30px; left: auto; right: 2px; }
+  .sticker--play-girl, .sticker--play-boy { grid-area: 2 / 1 / 3 / 2; --w: 78px; top: -34px; }
+  .sticker--play-girl { left: max(-8px, calc(50% - 334px)); }
+  .sticker--play-boy { right: max(-8px, calc(50% - 334px)); }
+  .sticker--future { --w: 64px; top: -88px; left: 0; }
+  .sticker--words-boy { --w: 64px; top: -94px; left: 22%; }
+  .sticker--words-girl { --w: 62px; top: -90px; right: 0; }
+}
+
+@media (max-width: 680px) {
+  .moments .moments-header { margin-bottom: 118px; }
+  .sticker--moments-girl { --w: 88px; right: 104px; }
+  .sticker--moments-boy { --w: 78px; grid-area: 1 / 1 / 2 / 2; left: auto; right: 10px; }
+  .story-note { padding-left: 46px; }
+  .sticker--story { --w: 54px; bottom: -6px; left: -4px; }
+  .sticker--wish { --w: 88px; left: -6px; bottom: -14px; }
+  .sticker--play-girl, .sticker--play-boy { --w: 58px; top: -12px; }
+  .sticker--ending-girl, .sticker--ending-boy { --w: 84px; top: -6px; }
+  .sticker--ending-girl { left: 2%; }
+  .sticker--ending-boy { right: 2%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker { animation: none; }
+  .sticker img { transition: none; }
+}
+
+/* The ending sits in normal flow. (A sticky bottom:0 full-screen section would
+   cover the whole page from the first paint.) */
+main > .ending { position: relative; bottom: auto; }
+/* tablets: the intro sits under the title, so leave room for the standing characters */
+@media (min-width: 681px) and (max-width: 900px) {
+  .moments .moments-header { margin-bottom: 160px; }
+}

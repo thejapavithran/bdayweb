@@ -58,3 +58,9 @@
   .swayline-state-b { display: none; }
   .swayline-state-a, .swayline-cta, .swayline-hero .ribbon { transition: none; }
 }
+
+/* Script display font (Great Vibes) */
+.swayline-state h1, .swayline-state h2 {
+  font-family: "Great Vibes", "Segoe Script", cursive;
+  font-weight: 400; letter-spacing: 0; line-height: 1.1;
+}

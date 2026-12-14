@@ -1,0 +1,322 @@
+/* ==================================================================
+ * HeroAnimation: scroll-driven love story (scenes 1–4)
+ * Size knob: --ls-char-h (character height). Pacing knobs live in
+ * STORY inside src/components/HeroAnimation.jsx.
+ * ================================================================== */
+
+.ls-hero {
+  --ls-char-h: clamp(240px, 50svh, 500px);
+  --ls-couple-bottom: 9svh;
+  --ls-ink: #5b3d63;
+  --ls-rose: #e79ab9;
+  --ls-lav: #c9b6ec;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 45% at 18% 22%, rgba(255, 255, 255, .85), transparent 70%),
+    radial-gradient(55% 50% at 85% 18%, rgba(225, 207, 255, .75), transparent 72%),
+    radial-gradient(70% 55% at 50% 100%, rgba(255, 214, 228, .9), transparent 75%),
+    linear-gradient(180deg, #efe4ff 0%, #fde8f2 46%, #fff4ea 100%);
+  color: var(--ls-ink);
+}
+
+/* ---------- Sky: clouds, sparkles, drifting hearts ---------- */
+.ls-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ls-cloud-layer { position: absolute; inset: 0; will-change: transform; }
+
+.ls-cloud {
+  position: absolute;
+  width: 210px;
+  height: 62px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff 0%, #fdf3fb 100%);
+  box-shadow: 0 14px 30px rgba(196, 150, 200, .16);
+  opacity: .9;
+  scale: var(--s);
+  animation: ls-cloud-drift var(--speed) ease-in-out infinite alternate;
+}
+.ls-cloud::before,
+.ls-cloud::after {
+  position: absolute;
+  bottom: 30%;
+  border-radius: 50%;
+  background: inherit;
+  content: "";
+}
+.ls-cloud::before { left: 18%; width: 78px; height: 72px; }
+.ls-cloud::after { left: 46%; width: 104px; height: 92px; }
+
+.ls-sparkle {
+  position: absolute;
+  color: #e9b6d2;
+  font-size: 14px;
+  line-height: 1;
+  opacity: .25;
+  animation: ls-twinkle 3.2s ease-in-out var(--d) infinite;
+}
+.ls-sparkle:nth-child(3n) { color: #e8c98f; font-size: 11px; }
+.ls-sparkle:nth-child(4n) { color: #bfa8ea; font-size: 17px; }
+
+.ls-drift-heart {
+  position: absolute;
+  bottom: -30px;
+  color: var(--ls-rose);
+  font-size: calc(22px * var(--s));
+  opacity: 0;
+  animation: ls-rise var(--speed) linear var(--d) infinite;
+}
+.ls-drift-heart:nth-child(even) { color: var(--ls-lav); }
+
+/* ---------- Text ---------- */
+.ls-intro {
+  position: absolute;
+  z-index: 3;
+  top: 14svh;
+  left: 50%;
+  width: min(92vw, 900px);
+  margin: 0;
+  translate: -50% 0;
+  color: #8a5a86;
+  font-family: "Great Vibes", "Segoe Script", cursive;
+  font-size: clamp(34px, 5.2vw, 68px);
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, .9);
+}
+
+.ls-copy {
+  position: absolute;
+  z-index: 2;              /* behind the couple */
+  top: 7svh;
+  left: 50%;
+  width: min(92vw, 900px);
+  translate: -50% 0;
+  text-align: center;
+  pointer-events: none;
+}
+.ls-heading, .ls-description { visibility: hidden; opacity: 0; }
+
+.ls-kicker {
+  margin: 0 0 4px;
+  color: #b48aab;
+  font-family: "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+.ls-hero h2 {
+  margin: 0;
+  color: var(--ls-ink);
+  font-family: "Great Vibes", "Segoe Script", cursive;
+  font-size: clamp(50px, 8vw, 112px);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-shadow: 0 4px 26px rgba(255, 255, 255, .95);
+}
+.ls-description {
+  max-width: 760px;
+  margin: 14px auto 0;
+  color: #8a5cc4;            /* lavender-purple to match the sky */
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 3vw, 40px);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.25;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, .95), 0 6px 22px rgba(160, 120, 220, .25);
+}
+
+/* ---------- Ground ---------- */
+.ls-ground {
+  position: absolute;
+  z-index: 1;
+  right: -12%;
+  bottom: 0;
+  left: -12%;
+  height: calc(var(--ls-couple-bottom) + 9svh);
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .75) 2px, transparent 2.6px),
+    linear-gradient(180deg, #ffe3ee 0%, #fbd2e2 55%, #f3c8e0 100%);
+  background-size: 70px 26px, 100% 100%;
+  box-shadow: 0 -10px 40px rgba(255, 255, 255, .7);
+}
+
+/* ---------- Characters ---------- */
+.ls-couple {
+  position: absolute;
+  z-index: 4;
+  bottom: var(--ls-couple-bottom);
+  left: 50%;
+  width: 0;                /* children are positioned from the centre line */
+  height: var(--ls-char-h);
+  will-change: transform;
+}
+
+.ls-char {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  will-change: transform, opacity;
+}
+.ls-boy  { width: calc(var(--ls-char-h) * .346); transform: translateX(calc(-100% - min(190px, 12vw))); }
+.ls-girl { width: calc(var(--ls-char-h) * .375); transform: translateX(min(190px, 12vw)); }
+
+.ls-float, .ls-stride { width: 100%; height: 100%; }
+.ls-float { animation: ls-float 3.6s ease-in-out infinite; }
+.ls-float-late { animation-delay: -1.8s; }
+.ls-stride { position: relative; transform-origin: 50% 100%; will-change: transform; }
+
+/* Poses are stacked; only .is-on is shown. Running frames keep their true
+   relative size and stay planted on the trailing foot (boy: left, girl: right). */
+.ls-hero .ls-pose {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  visibility: hidden;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ls-hero .ls-pose.is-on { visibility: visible; }
+.ls-hero .ls-pose-idle { left: 0; width: 100%; object-fit: contain; object-position: 50% 100%; }
+.ls-boy .ls-pose-run { left: -4%; }
+.ls-girl .ls-pose-run { right: -4%; }
+.ls-hero .ls-hug img {
+  display: block;
+  /* the hug art is cropped at the knees: fade it softly into the ground */
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  width: auto;
+  max-width: none;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ls-hero img.is-flipped { transform: scaleX(-1); }
+
+.ls-shadow {
+  position: absolute;
+  bottom: -9px;
+  left: 8%;
+  width: 84%;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(129, 77, 120, .26), transparent);
+}
+
+/* Once the story starts, scroll owns all motion. */
+.ls-hero:not([data-phase="idle"]) .ls-float { animation: none; }
+
+.ls-hug {
+  position: absolute;
+  bottom: -6%;
+  left: 0;
+  height: 106%;
+  translate: -50% 0;
+  will-change: transform, opacity;
+}
+
+.ls-glow {
+  position: absolute;
+  z-index: -1;
+  bottom: 6%;
+  left: 0;
+  width: calc(var(--ls-char-h) * 1.25);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(255, 205, 225, .55) 55%, transparent);
+  opacity: 0;
+}
+
+.ls-burst { position: absolute; top: 18%; left: 0; width: 0; height: 0; pointer-events: none; }
+.ls-burst-heart {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  color: #ec8db1;
+  font-size: 30px;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 4px 14px rgba(236, 141, 177, .35);
+}
+.ls-burst-heart:nth-child(3n) { color: #f5b3c9; }
+.ls-burst-heart:nth-child(3n + 1) { color: #c8a7ec; }
+.ls-burst-sparkle {
+  position: absolute;
+  top: calc(var(--ls-char-h) * var(--by));
+  left: calc(var(--ls-char-h) * var(--bx));
+  color: #e5c072;
+  font-size: 24px;
+  line-height: 1;
+  opacity: 0;
+}
+
+/* ---------- Scroll hint ---------- */
+.ls-hint {
+  position: absolute;
+  z-index: 5;
+  bottom: 2.4svh;
+  left: 50%;
+  margin: 0;
+  translate: -50% 0;
+  color: #a17a9c;
+  font-family: "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ls-hint span { display: inline-block; margin-left: 6px; animation: ls-nudge 1.6s ease-in-out infinite; }
+
+/* ---------- Keyframes ---------- */
+@keyframes ls-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes ls-cloud-drift { from { translate: -24px 0; } to { translate: 34px 0; } }
+@keyframes ls-twinkle { 0%, 100% { opacity: .2; transform: scale(.75); } 50% { opacity: .95; transform: scale(1.15); } }
+@keyframes ls-rise {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-10deg); }
+  15% { opacity: .55; }
+  85% { opacity: .35; }
+  100% { opacity: 0; transform: translate(26px, -92svh) rotate(14deg); }
+}
+@keyframes ls-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .ls-hero {
+    --ls-char-h: clamp(170px, 36svh, 300px);
+    --ls-couple-bottom: 8svh;
+  }
+  .ls-intro { top: 13svh; }
+  .ls-copy { top: 8svh; }
+  .ls-cloud { width: 150px; height: 46px; }
+  .ls-cloud::before { width: 56px; height: 52px; }
+  .ls-cloud::after { width: 74px; height: 66px; }
+  .ls-burst-heart { font-size: 22px; }
+  .ls-kicker { font-size: 10px; }
+}
+
+@media (max-height: 620px) and (min-width: 641px) {
+  .ls-hero { --ls-char-h: clamp(200px, 46svh, 360px); }
+  .ls-hero h2 { font-size: clamp(44px, 6vw, 76px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-float, .ls-cloud, .ls-sparkle, .ls-hint span { animation: none; }
+  .ls-drift-heart, .ls-hint { display: none; }
+  .ls-sparkle { opacity: .6; }
+}
